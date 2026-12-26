@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-mendel
+#SBATCH --chdir=/home/alumno01/lab-py-advan
+#SBATCH --cpus-per-task=1
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=miguelceballomas@gmail.com
+
+# Cargamos el módulo de Anaconda
+module load anaconda/2025.06
+
+# Alineamos los hilos de Numba con SLURM
+export NUMBA_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# Este echo es opcional, sirve para identificar cada salida y verificar el nodo y los recursos asignados por SLURM.
+echo "Nodo: $(hostname) | CPUs SLURM: $SLURM_CPUS_PER_TASK"
+
+# Ejecutamos el notebook pasando value = 10^8 (100000000) por línea de comandos (corresponde al nº de elementos del array X)
+ipython reduc-operation-array-par-alumno01.ipynb 100000000
+
+module unload anaconda/2025.06
