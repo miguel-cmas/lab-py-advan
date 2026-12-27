@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-mendel
+#SBATCH --chdir=/home/alumno01/lab-py-advan
+#SBATCH --cpus-per-task=1
+
+# Cargamos el módulo de Anaconda
+module load anaconda/2025.06
+
+# Alineamos los hilos de Numba con SLURM
+export NUMBA_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# Ejecutamos el notebook pasando N = 100000 secuencias por línea de comandos
+ipython GC_content-par-solution-alumno01.ipynb 100000
+
+module unload anaconda/2025.06
